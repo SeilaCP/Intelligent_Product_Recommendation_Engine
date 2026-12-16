@@ -1,0 +1,12 @@
+{
+  "lastfm_unique_pairs": 117669,
+  "spotify_unique_tracks": 89740,
+  "exact_match_pairs": 3688,
+  "fuzzy_match_pairs": 196,
+  "unmatched_pairs": 113785,
+  "ambiguous_pair_count": 567,
+  "mapping_rows": 4851,
+  "matched_lastfm_events": 64193,
+  "lastfm_event_coverage_percent": 7.0165,
+  "unique_pair_coverage_percent": 3.3008
+}
