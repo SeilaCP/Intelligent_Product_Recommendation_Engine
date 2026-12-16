@@ -1,4 +1,5 @@
 /data/spotify/clean_lastfm.csv
+/data
 .venv/
 __pycache__/
 *.py[cod]
