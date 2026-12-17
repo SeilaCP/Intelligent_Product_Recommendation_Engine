@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from src.recommendation.recommender import (
+from src.predict import (
     RecommendationData,
     recommend_similar_tracks,
     search_tracks,

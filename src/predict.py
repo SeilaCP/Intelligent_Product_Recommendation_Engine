@@ -10,7 +10,7 @@ from sklearn.cluster import KMeans
 from sklearn.metrics.pairwise import euclidean_distances
 
 from src.config import PROJECT_ROOT
-from src.spotify_feature_engineering import load_preprocessors, transform_track_features
+from src.features import load_preprocessors, transform_track_features
 
 
 RECOMMENDATION_COLUMNS = [
@@ -33,7 +33,7 @@ def load_recommendation_data(
     project_root: Path = PROJECT_ROOT,
 ) -> RecommendationData:
     processed_path = project_root / "data" / "processed" / "clean_track_clustered.csv"
-    artifacts_dir = project_root / "artifacts"
+    artifacts_dir = project_root / "models" / "artifacts"
     clustered_tracks = pd.read_csv(processed_path, low_memory=False)
     if "cluster_id" not in clustered_tracks.columns:
         raise ValueError("The clustered track file is missing cluster_id.")

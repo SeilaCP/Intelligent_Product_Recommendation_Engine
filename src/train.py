@@ -11,7 +11,7 @@ from sklearn.cluster import KMeans
 from sklearn.metrics import silhouette_score
 
 from src.config import PROJECT_ROOT
-from src.spotify_feature_engineering import (
+from src.features import (
     load_preprocessors,
     transform_track_features,
 )
@@ -92,7 +92,7 @@ def run(
     reports_dir: Path | None = None,
 ) -> dict[str, object]:
     input_path = input_path or PROJECT_ROOT / "data" / "raw" / "spotify" / "clean_track.csv"
-    artifacts_dir = artifacts_dir or PROJECT_ROOT / "artifacts"
+    artifacts_dir = artifacts_dir or PROJECT_ROOT / "models" / "artifacts"
     processed_dir = processed_dir or PROJECT_ROOT / "data" / "processed"
     reports_dir = reports_dir or PROJECT_ROOT / "reports"
 

@@ -1,9 +1,12 @@
-/data/spotify/clean_lastfm.csv
-/data
 .venv/
 __pycache__/
 *.py[cod]
-__pycache__/
 .pytest_cache/
-.venv/
-models/artifacts/*
+.ipynb_checkpoints/
+.env
+
+# raw / intermediate / processed data are rebuilt from the raw files
+data/raw/*
+data/interim/*
+data/processed/*
+!.gitkeep

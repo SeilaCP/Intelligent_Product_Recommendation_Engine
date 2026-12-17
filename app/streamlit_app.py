@@ -4,13 +4,13 @@ import pandas as pd
 import streamlit as st
 
 from src.config import PROJECT_ROOT
-from src.recommendation.recommender import (
+from src.predict import (
     RecommendationData,
     load_recommendation_data,
     recommend_similar_tracks,
     search_tracks,
 )
-from src.spotify_feature_engineering import NUMERICAL_FEATURES
+from src.features import NUMERICAL_FEATURES
 
 
 st.set_page_config(page_title="Music Recommendations")
@@ -29,7 +29,7 @@ try:
 except FileNotFoundError:
     st.error(
         "Recommendation data is not ready yet. Run the clustering workflow first: "
-        "`python -m src.kmeans_clustering`."
+        "`python -m src.train`."
     )
     st.stop()
 except ValueError as error:

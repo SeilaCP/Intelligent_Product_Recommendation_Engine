@@ -336,7 +336,7 @@ def run(
     artifacts_dir: Path | None = None,
 ) -> dict[str, object]:
     input_path = input_path or PROJECT_ROOT / "data" / "raw" / "spotify" / "clean_track.csv"
-    artifacts_dir = artifacts_dir or PROJECT_ROOT / "artifacts"
+    artifacts_dir = artifacts_dir or PROJECT_ROOT / "models" / "artifacts"
     frame = pd.read_csv(input_path, low_memory=False)
     result = fit_feature_engineering(frame)
     artifact_paths = save_preprocessors(result.preprocessors, artifacts_dir)

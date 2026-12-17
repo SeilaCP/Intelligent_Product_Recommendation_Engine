@@ -227,59 +227,68 @@ Do not build unnecessary dashboards or authentication features.
 
 ## 8. Project Folder Structure
 
-Use this structure:
+Use this structure (the K-Means code lives in `src/features.py`, `src/train.py` and `src/predict.py`; `tests/test_structure.py` checks the full list):
 
 ```text
 music-recommendation/
-│
 ├── data/
-│   ├── raw/
-│   │   └── clean_track.csv
-│   │
-│   └── processed/
-│       ├── clean_track_clustered.csv
-│       └── cluster.csv
-│
+│   ├── raw/                         # Original Last.fm and Spotify files
+│   ├── interim/                     # Cleaned data and track matches
+│   └── processed/                   # Model inputs, matrices and splits
 ├── notebooks/
-│   ├── 01_feature_engineering.ipynb
-│   ├── 02_kmeans_clustering.ipynb
-│   └── 03_cluster_analysis.ipynb
-│
+│   ├── 01_eda.ipynb
+│   ├── 02_preprocessing.ipynb
+│   ├── 03_feature_engineering.ipynb
+│   ├── 04_model_training.ipynb
+│   └── 05_model_evaluation.ipynb
 ├── src/
-│   ├── data/
-│   │   └── load_data.py
-│   │
-│   ├── features/
-│   │   └── preprocessing.py
-│   │
-│   ├── clustering/
-│   │   └── kmeans_model.py
-│   │
-│   ├── recommendation/
-│   │   └── recommender.py
-│   │
-│   └── utils/
-│       └── config.py
-│
-├── artifacts/
-│   ├── kmeans_model.joblib
-│   ├── scaler.joblib
-│   ├── genre_encoder.joblib
-│   └── feature_config.joblib
-│
+│   ├── __init__.py
+│   ├── config.py
+│   ├── data_loader.py
+│   ├── preprocessing.py
+│   ├── integration.py               # Match Last.fm tracks to Spotify
+│   ├── features.py
+│   ├── split.py                     # Split each user's history by time
+│   ├── train.py                     # Run training for the selected model
+│   ├── evaluate.py
+│   ├── metrics.py
+│   ├── predict.py                   # Generate ranked recommendations
+│   └── utils.py
+├── models/
+│   ├── config.py
+│   ├── popularity.py
+│   ├── implicit_als.py
+│   ├── content_knn.py
+│   ├── lightfm_hybrid.py
+│   └── artifacts/                   # Saved models and fitted preprocessors
+│       ├── popularity/
+│       ├── implicit_als/
+│       ├── content_knn/
+│       └── lightfm/
+├── api/
+│   ├── main.py
+│   └── schemas.py
 ├── app/
 │   └── streamlit_app.py
-│
+├── configs/
+│   └── config.yaml
 ├── tests/
-│   ├── test_preprocessing.py
-│   └── test_recommender.py
-│
-├── requirements.txt
-├── README.md
-└── CLAUDE.md
+├── reports/
+│   ├── figures/
+│   ├── metrics.json
+│   └── model_comparison.csv
+├── docs/
+├── .github/workflows/ci.yaml
+├── .env.example
+├── .gitignore
+├── .dockerignore
+├── Dockerfile
+├── Makefile
+├── pyproject.toml
+├── uv.lock
+├── claude.md
+└── README.md
 ```
-
-Do not create unnecessary files or folders.
 
 ---
 
