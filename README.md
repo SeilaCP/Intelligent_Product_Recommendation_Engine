@@ -1,6 +1,18 @@
 # Music Recommendation Engine
 
-This project recommends similar Spotify tracks using genre and audio features, K-Means clustering, and Euclidean distance. It does not use Last.fm, ALS, LightFM, or other recommendation models.
+This project combines a Spotify content-based recommender using K-Means and Euclidean distance with Last.fm user-based collaborative filtering.
+
+## Last.fm interaction preparation
+
+Aggregate the cleaned listening history at `data/raw/spotify/lastfm_clean.csv` into user-track play counts:
+
+```powershell
+.\.venv\Scripts\python.exe -m src.lastfm_preparation
+```
+
+Outputs are `data/processed/lastfm_user_track_counts.csv` and `reports/lastfm_preparation.json`. Exact repeated events with the same user, normalized artist and track keys, and timestamp are removed before aggregation. Suspicious users remain included and are flagged in the interaction output.
+
+The supplied file currently has 8,258 scrobbles from 4 users and 18 distinct artist-track identities. This small sample is suitable for validating preparation, but is not sufficient for meaningful user-based collaborative-filtering or hybrid evaluation on the Last.fm 1K dataset.
 
 ## K-Means music recommendation workflow
 
@@ -29,13 +41,33 @@ Compares K values from 2 through 10 using inertia and sampled silhouette scores,
 
 On the current dataset, K=2 was selected (sampled silhouette 0.2305); the inertia elbow diagnostic points to K=6. This difference is recorded in the evaluation report. Centroids remain in the encoded and scaled feature space. Cluster names are not generated.
 
-### Phases 5 and 6: Recommendations and application
+### Track matching
+
+Match Last.fm artist-track identities against the existing clustered Spotify catalog:
+
+```powershell
+.\.venv\Scripts\python.exe -m src.lastfm_matching
+```
+
+Only unique normalized artist-and-track matches enter the KNN data. Candidate IDs for ambiguous matches are retained in `data/processed/lastfm_spotify_track_mapping.csv` for review. The match coverage and mapped interactions are saved under `reports/lastfm_matching.json` and `data/processed/`.
+
+### User KNN and evaluation
+
+```powershell
+.\.venv\Scripts\python.exe -m src.recommendation.evaluation
+```
+
+Fits user-based KNN with cosine similarity over log-scaled play counts, excluding users flagged as suspicious. Saves `artifacts/user_knn_model.joblib` and compares content-based, collaborative, and hybrid recommendations using a per-user held-out interaction split. Metrics and the evaluation protocol are saved in `reports/hybrid_evaluation.json`. The content/K-Means model is loaded from its existing artifacts and is not retrained.
+
+The supplied Last.fm file has only 4 users and 18 track identities. On the current catalog, 4 identities map uniquely, 9 are ambiguous, and 5 are unmatched; the evaluation has only 3 eligible users. The resulting metrics are a pipeline smoke test, not reliable evidence of recommendation quality. Review ambiguous mappings or supply a representative Last.fm 1K dataset before drawing conclusions.
+
+### Hybrid application
 
 ```powershell
 .\.venv\Scripts\python.exe -m streamlit run app/streamlit_app.py
 ```
 
-The app loads the saved model and preprocessing artifacts, searches tracks by name, allows artist selection for ambiguous results, and recommends the ten nearest tracks from the selected track's cluster.
+The app loads the saved content and KNN artifacts, accepts a Last.fm listener and seed track, allows artist selection for duplicate track names, and combines same-cluster content recommendations with similar listeners' preferences using weighted reciprocal-rank fusion.
 
 ### Phase 7: Tests
 

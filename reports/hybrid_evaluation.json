@@ -1,0 +1,114 @@
+{
+  "matched_interactions_file": "E:\\Year4\\ML\\Project\\data\\processed\\lastfm_user_track_spotify.csv",
+  "collaborative_model": {
+    "algorithm": "user_based_knn_cosine_similarity",
+    "neighbor_count": 2,
+    "user_count": 3,
+    "track_count": 4,
+    "excluded_suspicious_users": [
+      "botuser"
+    ],
+    "artifact": "E:\\Year4\\ML\\Project\\artifacts\\user_knn_model.joblib"
+  },
+  "evaluation_protocol": "Random per-user holdout of complete user-track pairs. KNN is fitted only on training interactions; content seeds come from each user's training history. Recommendations exclude that user's training tracks. Flagged users are excluded.",
+  "random_state": 42,
+  "test_fraction": 0.2,
+  "top_n": 10,
+  "content_weight": 0.5,
+  "users_evaluated": 3,
+  "train_interaction_pairs": 9,
+  "test_interaction_pairs": 3,
+  "train_test_pair_overlap": 0,
+  "metrics_macro_average": {
+    "content_based": {
+      "precision@10": 0.0,
+      "recall@10": 0.0,
+      "ndcg@10": 0.0
+    },
+    "collaborative": {
+      "precision@10": 0.10000000000000002,
+      "recall@10": 1.0,
+      "ndcg@10": 1.0
+    },
+    "hybrid": {
+      "precision@10": 0.10000000000000002,
+      "recall@10": 1.0,
+      "ndcg@10": 0.7539531690476383
+    }
+  },
+  "per_user": [
+    {
+      "user_id": "alice",
+      "seed_track_id": "1u8c2t2Cy7UBoG4ArRcF5g",
+      "held_out_track_ids": [
+        "7KXjTSCq5nL1LoYtL7XAwS"
+      ],
+      "metrics": {
+        "content_based": {
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "collaborative": {
+          "precision@10": 0.1,
+          "recall@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hybrid": {
+          "precision@10": 0.1,
+          "recall@10": 1.0,
+          "ndcg@10": 0.6309297535714575
+        }
+      }
+    },
+    {
+      "user_id": "bob",
+      "seed_track_id": "63OQupATfueTdZMWTxW03A",
+      "held_out_track_ids": [
+        "1u8c2t2Cy7UBoG4ArRcF5g"
+      ],
+      "metrics": {
+        "content_based": {
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "collaborative": {
+          "precision@10": 0.1,
+          "recall@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hybrid": {
+          "precision@10": 0.1,
+          "recall@10": 1.0,
+          "ndcg@10": 1.0
+        }
+      }
+    },
+    {
+      "user_id": "carol",
+      "seed_track_id": "1u8c2t2Cy7UBoG4ArRcF5g",
+      "held_out_track_ids": [
+        "63OQupATfueTdZMWTxW03A"
+      ],
+      "metrics": {
+        "content_based": {
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "collaborative": {
+          "precision@10": 0.1,
+          "recall@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hybrid": {
+          "precision@10": 0.1,
+          "recall@10": 1.0,
+          "ndcg@10": 0.6309297535714575
+        }
+      }
+    }
+  ],
+  "warning": "This dataset is too small for reliable performance conclusions; treat these metrics as a pipeline smoke test."
+}

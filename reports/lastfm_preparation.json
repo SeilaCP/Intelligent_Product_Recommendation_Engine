@@ -1,0 +1,15 @@
+{
+  "source_file": "E:\\Year4\\ML\\Project\\data\\raw\\spotify\\lastfm_clean.csv",
+  "dataset_scope": "provided_clean_listening_history",
+  "suspicious_user_policy": "retained_and_flagged",
+  "input_scrobbles": 8258,
+  "duplicate_events_removed": 0,
+  "aggregated_scrobbles": 8258,
+  "unique_users": 4,
+  "unique_tracks": 18,
+  "user_track_pairs": 61,
+  "interaction_sparsity": 0.1527777777777778,
+  "suspicious_users_retained": 1,
+  "suspicious_scrobbles_retained": 3885,
+  "output_file": "E:\\Year4\\ML\\Project\\data\\processed\\lastfm_user_track_counts.csv"
+}

@@ -1,0 +1,22 @@
+{
+  "lastfm_interactions_file": "E:\\Year4\\ML\\Project\\data\\processed\\lastfm_user_track_counts.csv",
+  "spotify_catalog_file": "E:\\Year4\\ML\\Project\\data\\processed\\clean_track_clustered.csv",
+  "matching_method": "exact_normalized_artist_and_track_name",
+  "ambiguous_match_policy": "record_candidates_but_exclude_from_model_data",
+  "lastfm_track_identities": 18,
+  "unique_matches": 4,
+  "ambiguous_matches": 9,
+  "unmatched_tracks": 5,
+  "candidate_track_coverage": 0.7222222222222222,
+  "unique_track_coverage": 0.2222222222222222,
+  "lastfm_interaction_pairs": 61,
+  "uniquely_mapped_interaction_pairs": 14,
+  "interaction_pair_coverage": 0.22950819672131148,
+  "total_plays": 8258.0,
+  "uniquely_mapped_plays": 2218.0,
+  "play_count_coverage": 0.26858803584403,
+  "outputs": {
+    "mapping": "E:\\Year4\\ML\\Project\\data\\processed\\lastfm_spotify_track_mapping.csv",
+    "matched_interactions": "E:\\Year4\\ML\\Project\\data\\processed\\lastfm_user_track_spotify.csv"
+  }
+}

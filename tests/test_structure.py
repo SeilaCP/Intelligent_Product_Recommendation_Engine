@@ -15,8 +15,17 @@ def test_kmeans_project_files_exist() -> None:
         "src/config.py",
         "src/spotify_feature_engineering.py",
         "src/kmeans_clustering.py",
+        "src/lastfm_preparation.py",
+        "src/lastfm_matching.py",
         "src/recommendation/recommender.py",
+        "src/recommendation/collaborative.py",
+        "src/recommendation/hybrid_recommender.py",
+        "src/recommendation/evaluation.py",
         "app/streamlit_app.py",
         "reports/kmeans_evaluation.json",
+        "tests/test_lastfm_matching.py",
+        "tests/test_collaborative.py",
+        "tests/test_hybrid_recommender.py",
+        "tests/test_hybrid_evaluation.py",
     ]
     assert all((root / path).exists() for path in required_paths)
