@@ -1,0 +1,87 @@
+{
+  "random_state": 42,
+  "candidate_k_values": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "experiment_n_init": 5,
+  "final_n_init": 10,
+  "silhouette_sample_size": 2000,
+  "elbow_k": 6,
+  "selected_k": 2,
+  "selection_rule": "Choose the candidate with the highest sampled silhouette score; ties prefer fewer clusters. Record the inertia elbow independently.",
+  "candidate_metrics": [
+    {
+      "k": 2,
+      "inertia": 745515.2352572518,
+      "silhouette_sampled": 0.23049213098890164,
+      "elbow_deviation": 0.0
+    },
+    {
+      "k": 3,
+      "inertia": 671817.923782215,
+      "silhouette_sampled": 0.134951220336977,
+      "elbow_deviation": 0.12352579801040886
+    },
+    {
+      "k": 4,
+      "inertia": 620867.7341861418,
+      "silhouette_sampled": 0.1373752861585436,
+      "elbow_deviation": 0.17034260210691698
+    },
+    {
+      "k": 5,
+      "inertia": 569903.750843653,
+      "silhouette_sampled": 0.1444012690161925,
+      "elbow_deviation": 0.21720592217214707
+    },
+    {
+      "k": 6,
+      "inertia": 529213.5730827204,
+      "silhouette_sampled": 0.14587276719965317,
+      "elbow_deviation": 0.22942339587397342
+    },
+    {
+      "k": 7,
+      "inertia": 505788.580037107,
+      "silhouette_sampled": 0.1472917311188807,
+      "elbow_deviation": 0.18341834119190836
+    },
+    {
+      "k": 8,
+      "inertia": 482906.54423438705,
+      "silhouette_sampled": 0.13320130209622993,
+      "elbow_deviation": 0.1355822986573036
+    },
+    {
+      "k": 9,
+      "inertia": 468551.17550479335,
+      "silhouette_sampled": 0.1178044413012326,
+      "elbow_deviation": 0.05899219852813414
+    },
+    {
+      "k": 10,
+      "inertia": 448977.36246888974,
+      "silhouette_sampled": 0.12320827770049456,
+      "elbow_deviation": 0.0
+    }
+  ],
+  "track_count": 89740,
+  "feature_count": 123,
+  "cluster_sizes": {
+    "0": 67338,
+    "1": 22402
+  },
+  "outputs": {
+    "clustered_tracks": "E:\\Year4\\ML\\Project\\data\\processed\\clean_track_clustered.csv",
+    "centroids": "E:\\Year4\\ML\\Project\\data\\processed\\cluster.csv",
+    "model": "E:\\Year4\\ML\\Project\\artifacts\\kmeans_model.joblib"
+  }
+}
