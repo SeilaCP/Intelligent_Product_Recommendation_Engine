@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from src.kmeans_clustering import evaluate_candidate_clusters
+from src.train import evaluate_candidate_clusters
 
 
 def test_cluster_evaluation_returns_inertia_silhouette_and_selected_k() -> None:

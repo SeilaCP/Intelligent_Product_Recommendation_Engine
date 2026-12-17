@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from src.spotify_feature_engineering import (
+from src.features import (
     fit_feature_engineering,
     load_preprocessors,
     save_preprocessors,
