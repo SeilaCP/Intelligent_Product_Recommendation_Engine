@@ -2,39 +2,39 @@
 
 This reference describes implemented Python functions and their input/output contracts. `DataFrame` and sparse matrix types refer to pandas and SciPy respectively.
 
-## Data profiling — `src.data.profiling`
+## Data loading — `src.data_loader`
 
 | Function | Inputs | Returns / side effects |
 |---|---|---|
 | `resolve_project_root()` | None | Absolute `Path` for the repository root, inferred from the module location. |
-| `load_lastfm(path=None)` | Optional CSV `Path`; defaults to `data/spotify/clean_lastfm.csv`. | Last.fm `DataFrame`; raises `ValueError` if expected columns are absent. |
-| `load_spotify(path=None)` | Optional CSV `Path`; defaults to `data/spotify/clean_track.csv`. | Spotify `DataFrame`; raises `ValueError` if expected columns are absent. |
+| `load_lastfm(path=None)` | Optional CSV `Path`; defaults to `data/raw/lastfm/clean_lastfm.csv`. | Last.fm `DataFrame`; raises `ValueError` if expected columns are absent. |
+| `load_spotify(path=None)` | Optional CSV `Path`; defaults to `data/raw/spotify/clean_track.csv`. | Spotify `DataFrame`; raises `ValueError` if expected columns are absent. |
 | `build_data_dictionary(frame, dataset_name)` | Input `DataFrame`, name string. | DataFrame with column name, dtype, null counts/rate, distinct count, and up to three sample values. |
 | `save_json(payload, path)` | JSON-serializable dictionary, output `Path`. | `None`; creates parent folders and writes indented UTF-8 JSON. |
 
-## Phase 1–2 EDA — `src.eda.phase1_phase2`
+## Phase 1–2 EDA — `src.eda`
 
 | Function | Inputs | Returns / side effects |
 |---|---|---|
 | `top_counts(frame, column, limit=20)` | DataFrame, column name, count limit. | DataFrame of value and count, descending. |
-| `run(lastfm_path=None, spotify_path=None)` | Optional paths for the two input CSVs. | Summary dictionary; writes `data_dictionary.csv`, `phase1_phase2_summary.json`, and seven plots under `data/processed/plots/`. |
+| `run(lastfm_path=None, spotify_path=None)` | Optional paths for the two input CSVs. | Summary dictionary; writes `data_dictionary.csv`, `phase1_phase2_summary.json`, and seven plots under `reports/figures/`. |
 | `parse_args()` | CLI arguments `--lastfm`, `--spotify`. | Parsed `argparse.Namespace`. |
 
-Run: `python -m src.eda.phase1_phase2`.
+Run: `python -m src.eda`.
 
-## Phase 3 cleaning — `src.data.cleaning`
+## Phase 3 cleaning — `src.preprocessing`
 
 | Function | Inputs | Returns / side effects |
 |---|---|---|
 | `normalize_text(value)` | Scalar text-like value. | Unicode NFKC-normalized string with outer whitespace removed and repeated whitespace collapsed; null becomes empty string. |
 | `clean_lastfm(frame)` | Last.fm input DataFrame containing required ID, user, timestamp, artist, and track columns. | `(cleaned_dataframe, report_dict)`. Adds parsed date fields and normalized artist/title fields and match keys. Does not remove repeated plays with distinct timestamps. |
 | `clean_spotify(frame)` | Spotify input DataFrame with required catalog and audio-feature fields. | `(cleaned_dataframe, report_dict)`. Removes exact duplicate and invalid rows, aggregates each Spotify ID to one row, and joins its genres using `|`. |
-| `run(lastfm_path=None, spotify_path=None)` | Optional input paths; defaults to the existing source CSVs. | Report dictionary; writes cleaned CSVs and `phase3_cleaning_report.json` under `data/processed/`. |
+| `run(lastfm_path=None, spotify_path=None)` | Optional input paths; defaults to the raw source CSVs. | Report dictionary; writes cleaned CSVs and `phase3_cleaning_report.json` under `data/interim/`. |
 | `parse_args()` | CLI arguments `--lastfm`, `--spotify`. | Parsed namespace. |
 
-Run: `python -m src.data.cleaning`.
+Run: `python -m src.preprocessing`.
 
-## Phase 4 integration — `src.data.integration`
+## Phase 4 integration — `src.integration`
 
 | Function | Inputs | Returns / side effects |
 |---|---|---|
@@ -45,11 +45,11 @@ Run: `python -m src.data.cleaning`.
 | `run(lastfm_path=None, spotify_path=None)` | Optional clean processed CSV paths. | Report dictionary; writes `track_mapping.csv` and `phase4_integration_report.json`. |
 | `parse_args()` | CLI `--lastfm`, `--spotify`. | Parsed namespace. |
 
-Run: `python -m src.data.integration`.
+Run: `python -m src.integration`.
 
 **Matching interpretation:** fuzzy matching is a suggestion mechanism, not proof of identity. Ambiguous candidates are flagged. The current Phase 5 path excludes ambiguous rows.
 
-## Phase 5 features — `src.features.engineering`
+## Phase 5 features — `src.features`
 
 | Function | Inputs | Returns / side effects |
 |---|---|---|
@@ -59,9 +59,9 @@ Run: `python -m src.data.integration`.
 | `run()` | Reads the Phase 3 and Phase 4 processed artifacts. | Summary dictionary; writes interactions, mappings, item features, sparse item matrix, feature names, and report files. |
 | `parse_args()` | No custom options. | `argparse.ArgumentParser`. |
 
-Run: `python -m src.features.engineering`.
+Run: `python -m src.features`.
 
-## Phase 6 analysis — `src.features.analysis`
+## Phase 6 analysis — `src.feature_analysis`
 
 | Function | Inputs | Returns / side effects |
 |---|---|---|
@@ -69,9 +69,9 @@ Run: `python -m src.features.engineering`.
 | `run()` | Reads `item_features.csv` and `interactions.csv`. | Summary dict; writes numeric/genre tables, JSON findings, and four analysis plots. |
 | `parse_args()` | No custom options. | Argument parser. |
 
-Run: `python -m src.features.analysis`.
+Run: `python -m src.feature_analysis`.
 
-## Phase 7 preparation — `src.data.preparation`
+## Phase 7 preparation — `src.split`
 
 | Function | Inputs | Returns / side effects |
 |---|---|---|
@@ -82,11 +82,11 @@ Run: `python -m src.features.analysis`.
 | `run()` | Reads raw Last.fm timestamp/MBID fields plus resolved mapping, index mappings, and item matrix. | Report dictionary; writes chronological split CSVs, evaluation subsets, training matrix, and preparation JSON. |
 | `parse_args()` | No custom options. | Argument parser. |
 
-Run: `python -m src.data.preparation`.
+Run: `python -m src.split`.
 
 **Evaluation labels:** the validation/test evaluation subsets remove tracks seen by that same user during training and tracks not present in the training-observed candidate catalog. They do not remove a track simply because it repeats later in the holdout window.
 
-## Popularity model — `src.models.popularity`
+## Popularity model — `models.popularity`
 
 | Function | Inputs | Returns / side effects |
 |---|---|---|
@@ -99,7 +99,7 @@ Run: `python -m src.data.preparation`.
 
 The model is global, not personalized; personalization here only means filtering out tracks already present in a given user's training history.
 
-## Evaluation — `src.evaluation.metrics`
+## Evaluation — `src.metrics`
 
 | Function | Inputs | Returns |
 |---|---|---|
@@ -111,11 +111,11 @@ The model is global, not personalized; personalization here only means filtering
 | `genre_diversity(recommendations, item_features, k)` | Recommendations, item DataFrame with pipe-separated genre, cutoff. | Mean pairwise Jaccard distance across each user's recommended genres. |
 | `evaluate_rankings(recommendations, relevant_by_user, item_features, catalog_size, k=10)` | User recommendations, ground-truth user sets, genre metadata, catalog size, cutoff. | Dictionary of mean ranking metrics, coverage, diversity, and evaluated-user count. |
 
-## Popularity evaluation — `src.evaluation.evaluate_popularity`
+## Popularity evaluation — `src.evaluate`
 
 | Function | Inputs | Returns / side effects |
 |---|---|---|
 | `run(ranking_types=("play_count", "unique_listeners"))` | Ranking strategy tuple; reads training and validation evaluation artifacts. | Dictionary of metrics per strategy; writes ranking CSVs, recommendation CSVs, result JSON, and comparison CSV. |
 | `parse_args()` | `--ranking play_count|unique_listeners|both`. | Argument parser. |
 
-Run: `python -m src.evaluation.evaluate_popularity`.
+Run: `python -m src.evaluate`.

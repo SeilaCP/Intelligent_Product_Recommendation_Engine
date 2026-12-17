@@ -1,0 +1,8 @@
+project:
+  random_seed: 42
+
+data:
+  raw_lastfm: data/raw/lastfm
+  raw_spotify: data/raw/spotify
+  interim: data/interim
+  processed: data/processed

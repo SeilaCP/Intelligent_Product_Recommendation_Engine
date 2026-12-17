@@ -10,7 +10,7 @@ Project documentation is in the [docs folder](./docs/README.md), including the t
 Run the data understanding and exploratory data analysis pipeline:
 
 ```powershell
-.\.venv\Scripts\python.exe -m src.eda.phase1_phase2
+.\.venv\Scripts\python.exe -m src.eda
 ```
 
 Generated outputs:
@@ -21,8 +21,8 @@ Generated outputs:
 
 The current source datasets are:
 
-- `data/spotify/clean_lastfm.csv`
-- `data/spotify/clean_track.csv`
+- `data/raw/lastfm/clean_lastfm.csv`
+- `data/raw/spotify/clean_track.csv`
 
 The implemented pipeline writes derived data to `data/processed/` and leaves the source CSVs unchanged. The current model implementation is the popularity baseline; other recommendation models remain planned.
 
@@ -31,7 +31,7 @@ The implemented pipeline writes derived data to `data/processed/` and leaves the
 Run the data cleaning pipeline:
 
 ```powershell
-.\.venv\Scripts\python.exe -m src.data.cleaning
+.\.venv\Scripts\python.exe -m src.preprocessing
 ```
 
 Generated outputs:
@@ -45,7 +45,7 @@ Generated outputs:
 Run exact and fuzzy track integration:
 
 ```powershell
-.\.venv\Scripts\python.exe -m src.data.integration
+.\.venv\Scripts\python.exe -m src.integration
 ```
 
 Generated outputs:
@@ -58,7 +58,7 @@ Generated outputs:
 Run collaborative and content feature engineering:
 
 ```powershell
-.\.venv\Scripts\python.exe -m src.features.engineering
+.\.venv\Scripts\python.exe -m src.features
 ```
 
 Generated outputs include `interactions.csv`, `user_mapping.csv`, `track_indices.csv`, `item_features.csv`, and `item_feature_matrix.npz`.
@@ -68,7 +68,7 @@ Generated outputs include `interactions.csv`, `user_mapping.csv`, `track_indices
 Run feature distribution and selection analysis:
 
 ```powershell
-.\.venv\Scripts\python.exe -m src.features.analysis
+.\.venv\Scripts\python.exe -m src.feature_analysis
 ```
 
 Generated outputs include `phase6_feature_analysis.json`, `phase6_numeric_feature_summary.csv`, `phase6_genre_summary.csv`, and Phase 6 plots.
@@ -78,7 +78,7 @@ Generated outputs include `phase6_feature_analysis.json`, `phase6_numeric_featur
 Prepare chronological train, validation, and test datasets:
 
 ```powershell
-.\.venv\Scripts\python.exe -m src.data.preparation
+.\.venv\Scripts\python.exe -m src.split
 ```
 
 Generated outputs include split interaction CSVs, `train_user_item_matrix.npz`, and `phase7_preparation_report.json`.
@@ -88,7 +88,7 @@ Generated outputs include split interaction CSVs, `train_user_item_matrix.npz`, 
 Train and evaluate the first recommendation model:
 
 ```powershell
-.\.venv\Scripts\python.exe -m src.evaluation.evaluate_popularity
+.\.venv\Scripts\python.exe -m src.evaluate
 ```
 
 Generated outputs include popularity rankings, recommendations, validation metrics, and catalog coverage.
